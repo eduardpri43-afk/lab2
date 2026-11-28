@@ -16,3 +16,6 @@ __pycache__/
 # ide
 .idea/
 .vscode/
+
+# генерується Symfony 7.4 автоматично
+/config/reference.php
