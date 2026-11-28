@@ -1,0 +1,6 @@
+framework:
+    # інтерфейс EasyAdmin і повідомлення валідації будуть українською
+    default_locale: uk
+    translator:
+        default_path: '%kernel.project_dir%/translations'
+        fallbacks: ['en']

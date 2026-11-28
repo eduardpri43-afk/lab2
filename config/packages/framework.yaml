@@ -1,0 +1,14 @@
+framework:
+    secret: '%env(APP_SECRET)%'
+    # CSRF-токени зберігаються в сесії (не stateless), тому Python-клієнт
+    # може взяти токен зі сторінки /login і увійти через requests.Session
+    csrf_protection: true
+    session: true
+    http_method_override: false
+    handle_all_throwables: true
+
+when@test:
+    framework:
+        test: true
+        session:
+            storage_factory_id: session.storage.factory.mock_file
