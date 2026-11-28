@@ -1,0 +1,11 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block content_title %}Каталог ігор{% endblock %}
+
+{% block main %}
+    <p>Привіт, {{ app.user.userIdentifier }}! Тут можна додавати, редагувати і видаляти жанри та ігри.</p>
+    <ul>
+        <li>Жанрів у базі: <strong>{{ genresCount }}</strong></li>
+        <li>Ігор у базі: <strong>{{ gamesCount }}</strong></li>
+    </ul>
+{% endblock %}
