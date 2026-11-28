@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Вхід — Каталог ігор{% endblock %}
+
+{% block body %}
+    <div class="card" style="max-width: 380px; margin: 40px auto;">
+        <h1>Вхід в адмінку</h1>
+
+        {% if error %}
+            <p style="color: #b3261e;">{{ error.messageKey|trans(error.messageData, 'security') }}</p>
+        {% endif %}
+
+        <form method="post" action="{{ path('app_login') }}">
+            <p>
+                <label for="username">Email</label><br>
+                <input type="email" value="{{ last_username }}" name="_username" id="username" autocomplete="email" required autofocus style="width:100%; padding:8px;">
+            </p>
+            <p>
+                <label for="password">Пароль</label><br>
+                <input type="password" name="_password" id="password" autocomplete="current-password" required style="width:100%; padding:8px;">
+            </p>
+            {# токен від CSRF, без нього Symfony форму не прийме #}
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+            <button type="submit" style="padding:8px 16px;">Увійти</button>
+        </form>
+    </div>
+{% endblock %}
