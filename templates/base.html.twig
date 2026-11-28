@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Каталог ігор{% endblock %}</title>
+    <style>
+        :root { --bg: #f5f5f2; --card: #fff; --text: #1d1d1b; --muted: #6b6b66; --accent: #2b59c3; --line: #e2e2dc; }
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        header { background: var(--text); color: #fff; }
+        header .wrap { display: flex; align-items: center; gap: 24px; padding: 14px 20px; }
+        header a { color: #fff; }
+        header .logo { font-weight: 700; font-size: 18px; margin-right: auto; }
+        .wrap { max-width: 1000px; margin: 0 auto; padding: 24px 20px; }
+        h1 { margin: 0 0 16px; font-size: 28px; }
+        .muted { color: var(--muted); }
+        .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+        .filters input, .filters select, .filters button { padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; font: inherit; background: #fff; }
+        .filters input { flex: 1; min-width: 200px; }
+        .filters button { background: var(--accent); color: #fff; border-color: var(--accent); cursor: pointer; }
+        table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+        th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); }
+        th { background: #fafaf7; font-weight: 600; font-size: 14px; color: var(--muted); }
+        td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+        .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #e8eefc; color: var(--accent); font-size: 13px; }
+        .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 20px; }
+        dl { display: grid; grid-template-columns: 160px 1fr; gap: 8px 16px; margin: 16px 0 0; }
+        dt { color: var(--muted); }
+        dd { margin: 0; }
+        footer { color: var(--muted); font-size: 13px; text-align: center; padding: 24px; }
+    </style>
+</head>
+<body>
+<header>
+    <div class="wrap">
+        <a class="logo" href="{{ path('game_index') }}">🎮 Каталог ігор</a>
+        <a href="{{ path('game_index') }}">Ігри</a>
+        <a href="{{ path('genre_index') }}">Жанри</a>
+        {% if is_granted('ROLE_ADMIN') %}
+            <a href="{{ path('admin') }}">Адмінка</a>
+            <a href="{{ path('app_logout') }}">Вийти</a>
+        {% else %}
+            <a href="{{ path('app_login') }}">Вхід</a>
+        {% endif %}
+    </div>
+</header>
+<main class="wrap">
+    {% block body %}{% endblock %}
+</main>
+<footer>Курсова робота з Symfony · API: <a href="{{ path('api_games') }}">/api/games</a></footer>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ genre.name }} — Каталог ігор{% endblock %}
+
+{% block body %}
+    <p><a href="{{ path('genre_index') }}">← усі жанри</a></p>
+    <h1>{{ genre.name }}</h1>
+    {% if genre.description %}<p class="muted">{{ genre.description }}</p>{% endif %}
+
+    {# genre.games — це OneToMany, Doctrine сам підтягує ігри цього жанру #}
+    <table>
+        <thead>
+        <tr><th>Назва</th><th>Розробник</th><th class="num">Рік</th><th class="num">Рейтинг</th></tr>
+        </thead>
+        <tbody>
+        {% for game in genre.games %}
+            <tr>
+                <td><a href="{{ path('game_show', {id: game.id}) }}">{{ game.title }}</a></td>
+                <td>{{ game.developer }}</td>
+                <td class="num">{{ game.releaseYear }}</td>
+                <td class="num">{{ game.rating ?? '—' }}</td>
+            </tr>
+        {% else %}
+            <tr><td colspan="4">У цьому жанрі ще немає ігор.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

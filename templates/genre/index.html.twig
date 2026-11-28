@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Жанри — Каталог ігор{% endblock %}
+
+{% block body %}
+    <h1>Жанри</h1>
+    <table>
+        <thead>
+        <tr><th>Жанр</th><th>Опис</th><th class="num">Ігор</th></tr>
+        </thead>
+        <tbody>
+        {% for row in rows %}
+            <tr>
+                <td><a href="{{ path('genre_show', {id: row.genre.id}) }}">{{ row.genre.name }}</a></td>
+                <td class="muted">{{ row.genre.description }}</td>
+                <td class="num">{{ row.gamesCount }}</td>
+            </tr>
+        {% else %}
+            <tr><td colspan="3">Жанрів поки немає.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

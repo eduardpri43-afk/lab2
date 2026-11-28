@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ігри — Каталог ігор{% endblock %}
+
+{% block body %}
+    <h1>Ігри</h1>
+
+    {# пошук і фільтр відправляються GET-параметрами, обробляє їх QueryBuilder у GameRepository #}
+    <form class="filters" method="get" action="{{ path('game_index') }}">
+        <input type="search" name="q" value="{{ q }}" placeholder="Назва або розробник…">
+        <select name="genre">
+            <option value="">Усі жанри</option>
+            {% for genre in genres %}
+                <option value="{{ genre.id }}" {{ genre.id == genreId ? 'selected' }}>{{ genre.name }}</option>
+            {% endfor %}
+        </select>
+        <select name="sort">
+            <option value="title" {{ sort == 'title' ? 'selected' }}>За назвою</option>
+            <option value="year" {{ sort == 'year' ? 'selected' }}>Спочатку нові</option>
+            <option value="rating" {{ sort == 'rating' ? 'selected' }}>За рейтингом</option>
+            <option value="price" {{ sort == 'price' ? 'selected' }}>Спочатку дорожчі</option>
+        </select>
+        <button type="submit">Знайти</button>
+        {% if q or genreId %}<a href="{{ path('game_index') }}" style="align-self:center">скинути</a>{% endif %}
+    </form>
+
+    <p class="muted">Знайдено: {{ games|length }}</p>
+
+    {% if games is empty %}
+        <div class="card">Нічого не знайшлось. Спробуй інший запит.</div>
+    {% else %}
+        <table>
+            <thead>
+            <tr>
+                <th>Назва</th>
+                <th>Жанр</th>
+                <th>Розробник</th>
+                <th class="num">Рік</th>
+                <th class="num">Рейтинг</th>
+                <th class="num">Ціна</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for game in games %}
+                <tr>
+                    <td><a href="{{ path('game_show', {id: game.id}) }}">{{ game.title }}</a></td>
+                    <td><a class="tag" href="{{ path('genre_show', {id: game.genre.id}) }}">{{ game.genre.name }}</a></td>
+                    <td>{{ game.developer }}</td>
+                    <td class="num">{{ game.releaseYear }}</td>
+                    <td class="num">{{ game.rating ?? '—' }}</td>
+                    <td class="num">{{ game.price == 0 ? 'безкоштовно' : game.price|number_format(0, ',', ' ') ~ ' ₴' }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}

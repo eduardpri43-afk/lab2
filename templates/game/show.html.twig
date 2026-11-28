@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ game.title }} — Каталог ігор{% endblock %}
+
+{% block body %}
+    <p><a href="{{ path('game_index') }}">← до списку</a></p>
+
+    <div class="card">
+        <h1>{{ game.title }}</h1>
+        <a class="tag" href="{{ path('genre_show', {id: game.genre.id}) }}">{{ game.genre.name }}</a>
+
+        {% if game.description %}
+            <p>{{ game.description }}</p>
+        {% endif %}
+
+        <dl>
+            <dt>Розробник</dt><dd>{{ game.developer }}</dd>
+            <dt>Рік виходу</dt><dd>{{ game.releaseYear }}</dd>
+            <dt>Рейтинг</dt><dd>{{ game.rating ? game.rating ~ ' / 10' : 'ще немає' }}</dd>
+            <dt>Ціна</dt><dd>{{ game.price == 0 ? 'безкоштовно' : game.price|number_format(2, ',', ' ') ~ ' ₴' }}</dd>
+            <dt>JSON</dt><dd><a href="{{ path('api_game', {id: game.id}) }}">/api/games/{{ game.id }}</a></dd>
+        </dl>
+    </div>
+{% endblock %}
